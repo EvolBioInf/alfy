@@ -1,4 +1,4 @@
-* [[https://owncloud.gwdg.de/index.php/s/Iog846B7B3E3d8n][alfy]]: ALignment-Free local homologY
+* [[https://evolbio.files.academiccloud.de/s/QgxYzzPJjyWiSs6][alfy]]: ALignment-Free local homologY
 
 - Description: Fast detection of local homologies between a query
   sequence and a set of subject sequences, as explained further [[https://doi.org/10.1093/bioinformatics/btr176][here]].
