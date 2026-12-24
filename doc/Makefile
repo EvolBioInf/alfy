@@ -1,6 +1,6 @@
 date = $(shell git log | grep -m 1 Date | sed -r 's/Date: +[A-Z][a-z]+ ([A-Z][a-z]+) ([0-9]+) [^ ]+ ([0-9]+) .+/\2_\1_\3/')
 version = $(shell git describe)
-ownCloud = ~/WinHome/Nextcloud
+cloud = ~/WinHome/Nextcloud
 
 all: alfyDoc.pdf
 
@@ -14,10 +14,10 @@ alfyDoc.pdf: alfyDoc.tex cross.tex header.tex homol.tex ms2nn.tex neiSim.tex acc
 	dvipdf -dALLOWPSTRANSPARENCY alfyDoc
 %.tex:	../*/%.org
 	bash ../scripts/org2nw $< | awk -f ../scripts/preWeave.awk | noweave -n -x | sed 's/_test/\\_test/g' | sed 's/,\*/*/' > $@
-publish: $(ownCloud)/docs/alfyDoc.pdf
-$(ownCloud)/docs/alfyDoc.pdf: alfyDoc.pdf
-	if [ -d $(ownCloud) ]; then \
-		cp alfyDoc.pdf $(ownCloud)/docs/; \
+publish: $(cloud)/docs/alfyDoc.pdf
+$(cloud)/docs/alfyDoc.pdf: alfyDoc.pdf
+	if [ -d $(cloud) ]; then \
+		cp alfyDoc.pdf $(cloud)/docs/; \
 	fi
 clean:
 	rm -f alfyDoc.aux alfyDoc.bbl alfyDoc.bib alfyDoc.blg alfyDoc.d alfyDoc.dvi \
